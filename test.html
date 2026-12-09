@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест слайдера</title>
+    <link rel="stylesheet" href="style.min.css">
+    <style>
+        body { padding: 50px; background: #f0f0f0; font-family: sans-serif; }
+        .my-slider { width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .slide-content { display: flex; align-items: center; justify-content: center; height: 200px; background: #007bff; color: white; font-size: 24px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    
+    <h2 style="text-align: center;">Проверка работы минифицированного Tiny Slider</h2>
+
+    <!-- Контейнер для слайдера -->
+    <div class="my-slider">
+        <div><div class="slide-content">Слайд 1</div></div>
+        <div><div class="slide-content">Слайд 2</div></div>
+        <div><div class="slide-content">Слайд 3</div></div>
+    </div>
+
+    <!-- Подключаем МИНИФИЦИРОВАННЫЙ JS -->
+    <script src="script.min.js"></script>
+    <script>
+        // Выводим в консоль, что скрипт начал работу
+        console.log("Скрипт загружен. Проверяем наличие tns...");
+        
+        if (typeof tns !== 'undefined') {
+            console.log("Библиотека tns найдена! Инициализируем...");
+            var slider = tns({
+                container: '.my-slider',
+                items: 1,
+                slideBy: 'page',
+                autoplay: true,
+                controls: true,
+                nav: true
+            });
+            console.log("Слайдер успешно инициализирован!");
+        } else {
+            console.error("ОШИБКА: Библиотека tns не найдена! Проверьте путь к файлу script.min.js");
+        }
+    </script>
+</body>
+</html>
